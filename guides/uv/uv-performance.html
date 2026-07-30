@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>uv-performance · Rhendy</title><meta charset="utf-8"/><link rel="preload" href="../../index-bb6c1746.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Rhendy’s Digital Garden"/><meta property="og:title" content="uv-performance · Rhendy"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="uv-performance · Rhendy"/><meta name="twitter:description" content="uv - Performance Why uv is 10-100x faster than pip Performance Overview uv achieves 10-100x speedup over pip through: Rust implementation — Compiled, no interpreter overhead Parallel downloads — Download multiple packages simultaneously Smart HTTP range requests — Only download needed bytes Global c..."/><meta property="og:description" content="uv - Performance Why uv is 10-100x faster than pip Performance Overview uv achieves 10-100x speedup over pip through: Rust implementation — Compiled, no interpreter overhead Parallel downloads — Download multiple packages simultaneously Smart HTTP range requests — Only download needed bytes Global c..."/><meta property="og:image:alt" content="uv - Performance Why uv is 10-100x faster than pip Performance Overview uv achieves 10-100x speedup over pip through: Rust implementation — Compiled, no interpreter overhead Parallel downloads — Download multiple packages simultaneously Smart HTTP range requests — Only download needed bytes Global c..."/><meta property="twitter:domain" content="redeye1605.github.io/rhendy-garden"/><meta property="og:url" content="https://redeye1605.github.io/rhendy-garden/guides/uv/uv-performance"/><meta property="twitter:url" content="https://redeye1605.github.io/rhendy-garden/guides/uv/uv-performance"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="uv - Performance Why uv is 10-100x faster than pip Performance Overview uv achieves 10-100x speedup over pip through: Rust implementation — Compiled, no interpreter overhead Parallel downloads — Download multiple packages simultaneously Smart HTTP range requests — Only download needed bytes Global c..."/><meta name="generator" content="Quartz"/><link href="../../index-bb6c1746.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://redeye1605.github.io/rhendy-garden/guides/uv/uv-performance-og-image.webp"/><meta property="og:image:url" content="https://redeye1605.github.io/rhendy-garden/guides/uv/uv-performance-og-image.webp"/><meta name="twitter:image" content="https://redeye1605.github.io/rhendy-garden/guides/uv/uv-performance-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="guides/uv/uv-performance" data-basepath="/rhendy-garden"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">Rhendy’s Digital Garden</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Search" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something..." placeholder="Search for something..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Dark mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Reader mode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-8" aria-label="Explorer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-8" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../guides/">Guides</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../guides/uv/">_index</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>uv-performance</a></div></nav><h1 class="article-title">uv-performance</h1><p show-comma="true" class="content-meta"><time datetime="2026-07-30T15:52:19.386Z">Jul 30, 2026</time><span>5 min read</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="uv---performance">uv - Performance<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#uv---performance" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>Why uv is 10-100x faster than pip</p>
+</blockquote>
+<hr/>
+<h2 id="performance-overview">Performance Overview<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#performance-overview" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>uv achieves <strong>10-100x speedup</strong> over pip through:</p>
+<ol>
+<li><strong>Rust implementation</strong> — Compiled, no interpreter overhead</li>
+<li><strong>Parallel downloads</strong> — Download multiple packages simultaneously</li>
+<li><strong>Smart HTTP range requests</strong> — Only download needed bytes</li>
+<li><strong>Global cache</strong> — Reuse packages across projects</li>
+<li><strong>Hard linking</strong> — Instant installs after first download</li>
+<li><strong>Metadata parsing</strong> — Parse in Rust, not Python</li>
+<li><strong>Build optimization</strong> — Skip unnecessary build steps</li>
+<li><strong>Resolution caching</strong> — Cache dependency resolution</li>
+</ol>
+<hr/>
+<h2 id="benchmarks">Benchmarks<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#benchmarks" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="real-world-benchmarks">Real-World Benchmarks<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#real-world-benchmarks" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Package</th><th>pip</th><th>uv</th><th>Speedup</th></tr></thead><tbody><tr><td>Trio (cold)</td><td>~10s</td><td>~100ms</td><td><strong>100x</strong></td></tr><tr><td>Trio (warm)</td><td>~10s</td><td>~10ms</td><td><strong>1000x</strong></td></tr><tr><td>JupyterLab</td><td>21.4s</td><td>2.6s</td><td><strong>8.2x</strong></td></tr><tr><td>Django + dependencies</td><td>15s</td><td>1.2s</td><td><strong>12.5x</strong></td></tr><tr><td>Flask + 5 deps</td><td>3.2s</td><td>120ms</td><td><strong>26.7x</strong></td></tr></tbody></table></div>
+<h3 id="installation-types">Installation Types<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#installation-types" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Scenario</th><th>pip</th><th>uv</th><th>Notes</th></tr></thead><tbody><tr><td>New install (cold cache)</td><td>Slow</td><td>Fast</td><td>Downloads all packages</td></tr><tr><td>New install (warm cache)</td><td>Slow</td><td>Very Fast</td><td>Uses hard links</td></tr><tr><td>Reinstall (same versions)</td><td>Slow</td><td>Instant</td><td>Hard links</td></tr><tr><td>Upgrade</td><td>Slow</td><td>Fast</td><td>Only downloads differences</td></tr></tbody></table></div>
+<h3 id="resolution-speed">Resolution Speed<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#resolution-speed" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Scenario</th><th>pip-tools</th><th>uv</th></tr></thead><tbody><tr><td>10 packages</td><td>~1-2s</td><td>~10-20ms</td></tr><tr><td>50 packages</td><td>~10-20s</td><td>~50-100ms</td></tr><tr><td>100 packages</td><td>~30-60s</td><td>~100-200ms</td></tr></tbody></table></div>
+<hr/>
+<h2 id="why-uv-is-fast">Why uv is Fast<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#why-uv-is-fast" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="1-rust-implementation">1. Rust Implementation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-rust-implementation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>Written in Rust:</strong></p>
+<ul>
+<li>Compiled to native code</li>
+<li>No Python interpreter overhead</li>
+<li>Zero-cost abstractions</li>
+<li>Memory-safe but performant</li>
+<li>Built-in async runtime (Tokio)</li>
+</ul>
+<p><strong>vs pip:</strong></p>
+<ul>
+<li>Python code</li>
+<li>Interpreter overhead</li>
+<li>GIL limitations</li>
+<li>Garbage collection</li>
+</ul>
+<h3 id="2-parallel-downloads">2. Parallel Downloads<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-parallel-downloads" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>uv:</strong></p>
+<ul>
+<li>Downloads multiple packages simultaneously</li>
+<li>Uses async I/O for network requests</li>
+<li>No waiting for single package downloads</li>
+</ul>
+<p><strong>vs pip:</strong></p>
+<ul>
+<li>Sequential downloads</li>
+<li>Waits for each package to complete</li>
+</ul>
+<p><strong>Example:</strong></p>
+<ul>
+<li>Installing 10 packages</li>
+<li>pip: Downloads 1, 2, 3, … 10 (sequential)</li>
+<li>uv: Downloads 1, 2, 3, …, 10 all at once</li>
+</ul>
+<h3 id="3-http-range-requests">3. HTTP Range Requests<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-http-range-requests" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>uv:</strong></p>
+<ul>
+<li>Uses HTTP range requests</li>
+<li>Only downloads needed bytes</li>
+<li>Can skip metadata files</li>
+</ul>
+<p><strong>vs pip:</strong></p>
+<ul>
+<li>Downloads full files</li>
+<li>Wastes bandwidth on metadata</li>
+</ul>
+<p><strong>Benefit:</strong></p>
+<ul>
+<li><strong>99.98% less data</strong> downloaded for metadata</li>
+<li>Faster on slow connections</li>
+<li>Lower bandwidth costs</li>
+</ul>
+<h3 id="4-global-cache">4. Global Cache<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-global-cache" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>uv:</strong></p>
+<ul>
+<li>Single global cache</li>
+<li>Deduplicates packages across projects</li>
+<li>Hard links for instant installs</li>
+</ul>
+<p><strong>vs pip:</strong></p>
+<ul>
+<li>Per-environment caches</li>
+<li>Duplicate packages across projects</li>
+</ul>
+<p><strong>Benefit:</strong></p>
+<ul>
+<li>First install: downloads to cache</li>
+<li>Second install: hard links from cache (instant!)</li>
+<li>Saves disk space</li>
+</ul>
+<h3 id="5-hard-linking">5. Hard Linking<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-hard-linking" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>uv:</strong></p>
+<ul>
+<li>Uses hard links from cache</li>
+<li>No copy overhead</li>
+<li>Instant installation</li>
+</ul>
+<p><strong>vs pip:</strong></p>
+<ul>
+<li>Copies files from cache</li>
+<li>IO overhead</li>
+<li>Slower installation</li>
+</ul>
+<p><strong>Example:</strong></p>
+<ul>
+<li>Installing <code>requests</code> (second time):</li>
+<li>pip: Copy files (~100-500ms)</li>
+<li>uv: Hard link (~1-5ms)</li>
+</ul>
+<h3 id="6-metadata-parsing">6. Metadata Parsing<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-metadata-parsing" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>uv:</strong></p>
+<ul>
+<li>Parses TOML and wheel metadata natively in Rust</li>
+<li>No Python subprocesses</li>
+<li>Fast parsing</li>
+</ul>
+<p><strong>vs pip:</strong></p>
+<ul>
+<li>Invokes Python subprocesses</li>
+<li>Parses in Python</li>
+<li>Slower</li>
+</ul>
+<p><strong>Benefit:</strong></p>
+<ul>
+<li>Faster dependency resolution</li>
+<li>No subprocess overhead</li>
+<li>Predictable performance</li>
+</ul>
+<h3 id="7-build-optimization">7. Build Optimization<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-build-optimization" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>uv:</strong></p>
+<ul>
+<li>Builds wheels in parallel</li>
+<li>Skips unnecessary build steps</li>
+<li>Better build isolation</li>
+</ul>
+<p><strong>vs pip:</strong></p>
+<ul>
+<li>Sequential builds</li>
+<li>Builds all dependencies</li>
+<li>Slower isolation</li>
+</ul>
+<h3 id="8-resolution-caching">8. Resolution Caching<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#8-resolution-caching" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>uv:</strong></p>
+<ul>
+<li>Caches dependency resolution results</li>
+<li>Fast re-resolution</li>
+<li>Smart invalidation</li>
+</ul>
+<p><strong>vs pip-tools:</strong></p>
+<ul>
+<li>No resolution cache</li>
+<li>Re-resolves every time</li>
+<li>Slower</li>
+</ul>
+<hr/>
+<h2 id="performance-features">Performance Features<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#performance-features" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="parallelism">Parallelism<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#parallelism" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>uv uses multiple levels of parallelism:</p>
+<ol>
+<li><strong>Parallel downloads</strong> — Network I/O</li>
+<li><strong>Parallel builds</strong> — CPU-bound</li>
+<li><strong>Parallel resolution</strong> — Dependency solving</li>
+<li><strong>Parallel installs</strong> — File operations</li>
+</ol>
+<h3 id="caching">Caching<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#caching" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>uv caches multiple things:</p>
+<ol>
+<li><strong>Downloaded packages</strong> — <code>.cache/uv/</code></li>
+<li><strong>Metadata</strong> — Package information</li>
+<li><strong>Resolutions</strong> — Dependency solving</li>
+<li><strong>Wheels</strong> — Built packages</li>
+</ol>
+<h3 id="lazy-evaluation">Lazy Evaluation<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#lazy-evaluation" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>uv evaluates lazily:</p>
+<ol>
+<li><strong>Only downloads needed</strong> — Range requests</li>
+<li><strong>Only builds needed</strong> — Skip cache hits</li>
+<li><strong>Only resolves needed</strong> — Cache lookups</li>
+</ol>
+<h3 id="memory-efficiency">Memory Efficiency<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#memory-efficiency" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>uv is memory efficient:</p>
+<ol>
+<li><strong>No Python interpreter</strong> — Lower baseline</li>
+<li><strong>Efficient data structures</strong> — Rust standard library</li>
+<li><strong>Streaming</strong> — Don’t load everything into memory</li>
+</ol>
+<hr/>
+<h2 id="optimization-techniques">Optimization Techniques<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#optimization-techniques" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="using-cache-effectively">Using Cache Effectively<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#using-cache-effectively" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Keep cache (default)</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">uv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> requests</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">  # Uses cache if available</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Clean cache (not recommended for performance)</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">uv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> cache</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> clean</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment">  # Next install will be slow</span></span></code></pre></figure>
+<h3 id="parallel-downloads">Parallel Downloads<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#parallel-downloads" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Automatic — no configuration needed.</p>
+<h3 id="hard-linking">Hard Linking<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#hard-linking" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Automatic — no configuration needed.</p>
+<h3 id="resolution-caching">Resolution Caching<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#resolution-caching" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>Automatic — no configuration needed.</p>
+<hr/>
+<h2 id="performance-vs-correctness">Performance vs Correctness<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#performance-vs-correctness" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>uv prioritizes both:</p>
+<h3 id="correctness">Correctness<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#correctness" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>Accurate dependency resolution</li>
+<li>Secure downloads</li>
+<li>Proper package installation</li>
+<li>Compatible with pip (mostly)</li>
+</ul>
+<h3 id="performance">Performance<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#performance" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>10-100x faster than pip</li>
+<li>Parallel operations</li>
+<li>Efficient caching</li>
+<li>Smart optimizations</li>
+</ul>
+<h3 id="tradeoffs">Tradeoffs<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#tradeoffs" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>uv makes some tradeoffs for performance:</p>
+<ol>
+<li><strong>Ignores unnecessary upper bounds</strong> — e.g., <code>python&lt;4.0</code></li>
+<li><strong>Different resolution algorithm</strong> — May yield different versions</li>
+<li><strong>Not 1:1 compatible</strong> — Some pip features missing</li>
+</ol>
+<p>These tradeoffs are generally acceptable for most use cases.</p>
+<hr/>
+<h2 id="measuring-performance">Measuring Performance<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#measuring-performance" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="time-commands">Time Commands<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#time-commands" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Time uv installation</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">time</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> uv add requests</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Time pip installation</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">time</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> pip install requests</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Time resolution</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">time</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> uv lock</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">time</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> pip-compile requirements.in</span></span></code></pre></figure>
+<h3 id="compare">Compare<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#compare" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Create test environment</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">mkdir</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> test-uv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> test-pip</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Test uv</span></span>
+<span data-line><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="function">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> test-uv</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">time</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> uv venv</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">time</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> uv add requests flask django pytest</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Test pip</span></span>
+<span data-line><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="function">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> ../test-pip</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">time</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> python -m venv .venv</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="keyword">time</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> .venv/bin/pip install requests flask django pytest</span></span></code></pre></figure>
+<hr/>
+<h2 id="performance-tips">Performance Tips<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#performance-tips" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="1-use-uvs-project-workflow">1. Use uv’s Project Workflow<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-use-uvs-project-workflow" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Good</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">uv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> requests</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Slower (pip interface)</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">uv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> pip</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> install</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> requests</span></span></code></pre></figure>
+<h3 id="2-keep-cache-warm">2. Keep Cache Warm<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-keep-cache-warm" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Don't clean cache unnecessarily</span></span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># uv cache clean  # Don't run this often</span></span></code></pre></figure>
+<h3 id="3-use-warm-cache">3. Use Warm Cache<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-use-warm-cache" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Install frequently-used packages once</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">uv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> requests</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> pytest</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> black</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Reinstall (instant via hard links)</span></span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># In another project, same packages install instantly</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">uv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> requests</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> pytest</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> black</span></span></code></pre></figure>
+<h3 id="4-avoid-rebuilds">4. Avoid Rebuilds<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-avoid-rebuilds" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Build once</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">uv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> build</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Reuse built wheels</span></span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Don't rebuild unnecessarily</span></span></code></pre></figure>
+<h3 id="5-use-uv-python">5. Use uv python<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-use-uv-python" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="bash" data-theme="github-light github-dark"><code data-language="bash" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;" data-token-type="comment"># Faster than pyenv for Python management</span></span>
+<span data-line><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;" data-token-type="function">uv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> python</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string"> install</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;" data-token-type="value"> 3.12</span></span></code></pre></figure>
+<hr/>
+<h2 id="performance-limitations">Performance Limitations<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#performance-limitations" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="when-uv-is-slower">When uv is Slower<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#when-uv-is-slower" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>First-time downloads</strong> — Same network speed as pip</li>
+<li><strong>Building from source</strong> — Limited by build time, not uv</li>
+<li><strong>Network-limited</strong> — Can’t download faster than connection</li>
+<li><strong>Legacy packages</strong> — Must use <code>setup.py</code>, slower</li>
+</ol>
+<h3 id="when-pip-is-better">When pip is Better<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#when-pip-is-better" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>Compatibility</strong> — Some packages need pip</li>
+<li><strong>Legacy workflows</strong> — Existing pip infrastructure</li>
+<li><strong>Specific features</strong> — uv doesn’t implement all pip features</li>
+</ol>
+<hr/>
+<h2 id="performance-comparison-to-alternatives">Performance Comparison to Alternatives<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#performance-comparison-to-alternatives" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Tool</th><th>Speed</th><th>Language</th><th>Notes</th></tr></thead><tbody><tr><td>uv</td><td>⚡⚡⚡⚡⚡</td><td>Rust</td><td>10-100x pip</td></tr><tr><td>pip</td><td>🐢</td><td>Python</td><td>Baseline</td></tr><tr><td>poetry</td><td>⚡⚡</td><td>Python</td><td>2-5x pip</td></tr><tr><td>pipenv</td><td>🐢🐢</td><td>Python</td><td>Slower than pip</td></tr><tr><td>conda</td><td>🐢🐢🐢</td><td>Python</td><td>Slowest</td></tr><tr><td>pdm</td><td>⚡⚡⚡</td><td>Python</td><td>3-10x pip</td></tr></tbody></table></div>
+<hr/>
+<h2 id="related">Related<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#related" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../" class="internal internal-link" data-slug="index">INDEX</a> | <a href="../../guides/uv/uv-overview" class="internal internal-link" data-slug="guides/uv/uv-overview">uv-overview</a> | <a href="../../guides/uv/uv-pip" class="internal internal-link" data-slug="guides/uv/uv-pip">uv-pip</a> | <a href="../../guides/uv/uv-project" class="internal internal-link" data-slug="guides/uv/uv-project">uv-project</a></li>
+<li><a href="../../guides/uv/uv-comparison" class="internal internal-link" data-slug="guides/uv/uv-comparison">uv-comparison</a></li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-7" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#uv---performance" data-for="uv---performance">uv - Performance</a></li><li class="depth-1"><a href="#performance-overview" data-for="performance-overview">Performance Overview</a></li><li class="depth-1"><a href="#benchmarks" data-for="benchmarks">Benchmarks</a></li><li class="depth-2"><a href="#real-world-benchmarks" data-for="real-world-benchmarks">Real-World Benchmarks</a></li><li class="depth-2"><a href="#installation-types" data-for="installation-types">Installation Types</a></li><li class="depth-2"><a href="#resolution-speed" data-for="resolution-speed">Resolution Speed</a></li><li class="depth-1"><a href="#why-uv-is-fast" data-for="why-uv-is-fast">Why uv is Fast</a></li><li class="depth-2"><a href="#1-rust-implementation" data-for="1-rust-implementation">1. Rust Implementation</a></li><li class="depth-2"><a href="#2-parallel-downloads" data-for="2-parallel-downloads">2. Parallel Downloads</a></li><li class="depth-2"><a href="#3-http-range-requests" data-for="3-http-range-requests">3. HTTP Range Requests</a></li><li class="depth-2"><a href="#4-global-cache" data-for="4-global-cache">4. Global Cache</a></li><li class="depth-2"><a href="#5-hard-linking" data-for="5-hard-linking">5. Hard Linking</a></li><li class="depth-2"><a href="#6-metadata-parsing" data-for="6-metadata-parsing">6. Metadata Parsing</a></li><li class="depth-2"><a href="#7-build-optimization" data-for="7-build-optimization">7. Build Optimization</a></li><li class="depth-2"><a href="#8-resolution-caching" data-for="8-resolution-caching">8. Resolution Caching</a></li><li class="depth-1"><a href="#performance-features" data-for="performance-features">Performance Features</a></li><li class="depth-2"><a href="#parallelism" data-for="parallelism">Parallelism</a></li><li class="depth-2"><a href="#caching" data-for="caching">Caching</a></li><li class="depth-2"><a href="#lazy-evaluation" data-for="lazy-evaluation">Lazy Evaluation</a></li><li class="depth-2"><a href="#memory-efficiency" data-for="memory-efficiency">Memory Efficiency</a></li><li class="depth-1"><a href="#optimization-techniques" data-for="optimization-techniques">Optimization Techniques</a></li><li class="depth-2"><a href="#using-cache-effectively" data-for="using-cache-effectively">Using Cache Effectively</a></li><li class="depth-2"><a href="#parallel-downloads" data-for="parallel-downloads">Parallel Downloads</a></li><li class="depth-2"><a href="#hard-linking" data-for="hard-linking">Hard Linking</a></li><li class="depth-2"><a href="#resolution-caching" data-for="resolution-caching">Resolution Caching</a></li><li class="depth-1"><a href="#performance-vs-correctness" data-for="performance-vs-correctness">Performance vs Correctness</a></li><li class="depth-2"><a href="#correctness" data-for="correctness">Correctness</a></li><li class="depth-2"><a href="#performance" data-for="performance">Performance</a></li><li class="depth-2"><a href="#tradeoffs" data-for="tradeoffs">Tradeoffs</a></li><li class="depth-1"><a href="#measuring-performance" data-for="measuring-performance">Measuring Performance</a></li><li class="depth-2"><a href="#time-commands" data-for="time-commands">Time Commands</a></li><li class="depth-2"><a href="#compare" data-for="compare">Compare</a></li><li class="depth-1"><a href="#performance-tips" data-for="performance-tips">Performance Tips</a></li><li class="depth-2"><a href="#1-use-uvs-project-workflow" data-for="1-use-uvs-project-workflow">1. Use uv’s Project Workflow</a></li><li class="depth-2"><a href="#2-keep-cache-warm" data-for="2-keep-cache-warm">2. Keep Cache Warm</a></li><li class="depth-2"><a href="#3-use-warm-cache" data-for="3-use-warm-cache">3. Use Warm Cache</a></li><li class="depth-2"><a href="#4-avoid-rebuilds" data-for="4-avoid-rebuilds">4. Avoid Rebuilds</a></li><li class="depth-2"><a href="#5-use-uv-python" data-for="5-use-uv-python">5. Use uv python</a></li><li class="depth-1"><a href="#performance-limitations" data-for="performance-limitations">Performance Limitations</a></li><li class="depth-2"><a href="#when-uv-is-slower" data-for="when-uv-is-slower">When uv is Slower</a></li><li class="depth-2"><a href="#when-pip-is-better" data-for="when-pip-is-better">When pip is Better</a></li><li class="depth-1"><a href="#performance-comparison-to-alternatives" data-for="performance-comparison-to-alternatives">Performance Comparison to Alternatives</a></li><li class="depth-1"><a href="#related" data-for="related">Related</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>Backlinks</h3><ul id="list-0" class="overflow"><li><a href="../../guides/uv/" class="internal">_index</a></li><li><a href="../../guides/uv/uv-comparison" class="internal">uv-comparison</a></li><li><a href="../../guides/uv/uv-overview" class="internal">uv-overview</a></li><li><a href="../../" class="internal">Rhendy's Digital Garden</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="../../postscript-9114441b.js" type="module" data-persist="true"></script></html>

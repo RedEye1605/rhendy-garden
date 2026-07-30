@@ -6,29 +6,65 @@
       <description>Last 10 notes on Rhendy’s Digital Garden</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>Guides</title>
+    <link>https://redeye1605.github.io/rhendy-garden/guides/</link>
+    <guid>https://redeye1605.github.io/rhendy-garden/guides/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Thu, 30 Jul 2026 15:55:21 GMT</pubDate>
+  </item><item>
     <title>Tag Index</title>
     <link>https://redeye1605.github.io/rhendy-garden/tags/</link>
     <guid>https://redeye1605.github.io/rhendy-garden/tags/</guid>
     <description><![CDATA[  ]]></description>
-    <pubDate>Thu, 30 Jul 2026 15:46:37 GMT</pubDate>
+    <pubDate>Thu, 30 Jul 2026 15:55:21 GMT</pubDate>
   </item><item>
-    <title>Publishing Guide</title>
+    <title>Public and Private Notes</title>
     <link>https://redeye1605.github.io/rhendy-garden/publishing-guide</link>
     <guid>https://redeye1605.github.io/rhendy-garden/publishing-guide</guid>
-    <description><![CDATA[ How the private Obsidian vault safely feeds the public Quartz site. ]]></description>
-    <pubDate>Thu, 30 Jul 2026 15:38:46 GMT</pubDate>
-  </item><item>
-    <title>About</title>
-    <link>https://redeye1605.github.io/rhendy-garden/about</link>
-    <guid>https://redeye1605.github.io/rhendy-garden/about</guid>
-    <description><![CDATA[ About Rhendy's public digital garden. ]]></description>
-    <pubDate>Thu, 30 Jul 2026 15:38:46 GMT</pubDate>
+    <description><![CDATA[ How the private Obsidian vault safely feeds this public Quartz garden. ]]></description>
+    <pubDate>Thu, 30 Jul 2026 15:54:50 GMT</pubDate>
   </item><item>
     <title>Rhendy&#039;s Digital Garden</title>
     <link>https://redeye1605.github.io/rhendy-garden/</link>
     <guid>https://redeye1605.github.io/rhendy-garden/</guid>
-    <description><![CDATA[ Public notes, projects, and ideas by Rhendy Saragih. ]]></description>
-    <pubDate>Thu, 30 Jul 2026 15:38:46 GMT</pubDate>
+    <description><![CDATA[ Practical notes on Python tooling, AI research, and projects by Rhendy Saragih. ]]></description>
+    <pubDate>Thu, 30 Jul 2026 15:53:03 GMT</pubDate>
+  </item><item>
+    <title>uv-ci-cd</title>
+    <link>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-ci-cd</link>
+    <guid>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-ci-cd</guid>
+    <description><![CDATA[ uv - CI/CD Integration Using uv in GitHub Actions, Docker, and other CI systems Overview uv provides excellent CI/CD integration with: Fast installations Deterministic builds Efficient caching Cross-platform support GitHub Actions Setup uv Action Use official setup-uv action: name: CI on: [push, pul... ]]></description>
+    <pubDate>Thu, 30 Jul 2026 15:52:19 GMT</pubDate>
+  </item><item>
+    <title>uv-comparison</title>
+    <link>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-comparison</link>
+    <guid>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-comparison</guid>
+    <description><![CDATA[ uv - Comparison uv vs pip, poetry, pipenv, conda, and pdm Overview uv is a modern Python package manager that aims to unify multiple tools into a single, fast solution. ]]></description>
+    <pubDate>Thu, 30 Jul 2026 15:52:19 GMT</pubDate>
+  </item><item>
+    <title>uv-migration-guide</title>
+    <link>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-migration-guide</link>
+    <guid>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-migration-guide</guid>
+    <description><![CDATA[ uv - Migration Guide Migrating from pip, poetry, pipenv, conda, and pdm Overview This guide helps you migrate from various Python package managers to uv. ]]></description>
+    <pubDate>Thu, 30 Jul 2026 15:52:19 GMT</pubDate>
+  </item><item>
+    <title>uv-performance</title>
+    <link>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-performance</link>
+    <guid>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-performance</guid>
+    <description><![CDATA[ uv - Performance Why uv is 10-100x faster than pip Performance Overview uv achieves 10-100x speedup over pip through: Rust implementation — Compiled, no interpreter overhead Parallel downloads — Download multiple packages simultaneously Smart HTTP range requests — Only download needed bytes Global c... ]]></description>
+    <pubDate>Thu, 30 Jul 2026 15:52:19 GMT</pubDate>
+  </item><item>
+    <title>uv-advanced</title>
+    <link>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-advanced</link>
+    <guid>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-advanced</guid>
+    <description><![CDATA[ uv - Advanced Features Workspaces, caching, networking, build, and publishing Workspaces Overview Workspaces allow managing multiple related packages (monorepos) in a single unified lockfile. ]]></description>
+    <pubDate>Thu, 30 Jul 2026 15:52:19 GMT</pubDate>
+  </item><item>
+    <title>uv-configuration</title>
+    <link>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-configuration</link>
+    <guid>https://redeye1605.github.io/rhendy-garden/guides/uv/uv-configuration</guid>
+    <description><![CDATA[ uv - Configuration Configure uv via uv.toml, pyproject.toml, and environment variables Overview uv supports multiple configuration methods with clear precedence: Configuration Precedence (highest to lowest): Command-line flags Environment variables (UV_*) Project-level config (uv.toml or pyproject.t... ]]></description>
+    <pubDate>Thu, 30 Jul 2026 15:52:19 GMT</pubDate>
   </item>
     </channel>
   </rss>
